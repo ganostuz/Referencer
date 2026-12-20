@@ -126,13 +126,14 @@ namespace Referencer {
 		glAttachShader(m_programID, vertexShaderID);
 		glAttachShader(m_programID, fragmentShaderID);
 		glLinkProgram(m_programID);
+		m_uniformLocationCache.clear(); // cached locations belonged to the previous program
 
 		// errors
 
-		glGetShaderiv(m_programID, GL_COMPILE_STATUS, &success);
+		glGetProgramiv(m_programID, GL_LINK_STATUS, &success);
 		if (!success)
 		{
-			glGetShaderInfoLog(fragmentShaderID, 512, NULL, infoLog);
+			glGetProgramInfoLog(m_programID, 512, NULL, infoLog);
 			std::cerr << "Shader linking failed:\n" << infoLog << std::endl;
 			return;
 		}

@@ -90,11 +90,15 @@ namespace Referencer {
         Begin(); // begins new frame
          
         // vsetko pojde do handle_input ctrl n o shift s
-        if (ImGui::IsKeyPressed(ImGuiKey_N))
+        // shortcuts must not fire while typing into a text field (rename, url, shader editor)
+        const bool typing = ImGui::GetIO().WantTextInput;
+        if (!typing && ImGui::IsKeyPressed(ImGuiKey_N))
         {
+            for (Viewport* viewport : m_viewports)
+                delete viewport;
             m_viewports.clear();
         }
-        if (ImGui::IsKeyPressed(ImGuiKey_O))
+        if (!typing && ImGui::IsKeyPressed(ImGuiKey_O))
         {
             std::string path = Utilities::loadFileDialog("*.png\0*.png\0*.jpg\0*.jpg\0");
             if (path != "")
@@ -105,7 +109,7 @@ namespace Referencer {
             }
         }
 
-        if (ImGui::IsKeyPressed(ImGuiKey_S))
+        if (!typing && ImGui::IsKeyPressed(ImGuiKey_S))
         {
             std::string path = Utilities::saveFileDialog("Referencer file (*.ref2d)\0.ref2d\0");
             if (path != "")
@@ -150,7 +154,7 @@ namespace Referencer {
             m_instantOffsetY = 0.0f;
         }
 
-        if (ImGui::IsKeyDown(ImGuiKey_LeftShift) && ImGui::IsKeyDown(ImGuiKey_D) && !m_wasCopyed)
+        if (!typing && ImGui::IsKeyDown(ImGuiKey_LeftShift) && ImGui::IsKeyDown(ImGuiKey_D) && !m_wasCopyed)
         {
             std::vector<Viewport*> duplicatedViewports;
 
@@ -253,7 +257,12 @@ namespace Referencer {
     {
         m_viewports.erase(std::remove_if(m_viewports.begin(), m_viewports.end(),
             [](Referencer::Viewport* viewportPtr) {
-                return viewportPtr != nullptr && !viewportPtr->isRunning();
+                if (viewportPtr != nullptr && !viewportPtr->isRunning())
+                {
+                    delete viewportPtr;
+                    return true;
+                }
+                return false;
             }), m_viewports.end());
         
     }
@@ -336,6 +345,8 @@ namespace Referencer {
             {
                 if (ImGui::MenuItem("New", "N"))
                 {
+                    for (Viewport* viewport : m_viewports)
+                        delete viewport;
                     m_viewports.clear();
                     ImGui::InsertNotification({ ImGuiToastType_Info, 3000, "Viewports erased." });
                 }
@@ -571,14 +582,19 @@ namespace Referencer {
             const std::filesystem::path downloadPath = outputDirectory / ("referencer_download." + std::string(current_item));
             const std::string path = downloadPath.string();
             if (Utilities::downloadFile(m_urlBuffer, path))
+            {
                 ImGui::InsertNotification({ ImGuiToastType_Success, 3000, "Download successfull!" });
+
+                const std::string format = current_item;
+                if (format == "obj" || format == "stl")
+                    m_viewports.push_back(new Viewport3D("viewport(3D) " + std::to_string(m_viewportIndex), true, path));
+                else
+                    m_viewports.push_back(new Viewport2D("viewport(2D) " + std::to_string(m_viewportIndex), true, path));
+
+                ++m_viewportIndex;
+            }
             else
                 ImGui::InsertNotification({ ImGuiToastType_Error, 3000, "Error while downloading!" });
-
-            std::string name = "viewport(2D) ";
-            m_viewports.push_back(new Viewport2D(name + std::to_string(m_viewportIndex), true, path));
-
-            ++m_viewportIndex;
 
             if (!m_save)
             {

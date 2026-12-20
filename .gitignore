@@ -40,3 +40,9 @@ dist/
 *.exe
 *.out
 *.app
+
+# Sample models are part of the repository
+!Referencer/resources/objects/**/*.obj
+
+# ImGui window layout, written at runtime
+imgui.ini

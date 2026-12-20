@@ -35,6 +35,8 @@ namespace Referencer {
 		m_lightPos = other.m_lightPos;
 		m_lightColor = other.m_lightColor;
 		m_center = other.m_center;
+		m_hasTexture = other.m_hasTexture;
+		genBuffers();
 	}
 
 	int Viewport3D::getType()
@@ -50,12 +52,12 @@ namespace Referencer {
 	void Viewport3D::handleInput()
 	{
 		setSelected(true);
-		if (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape)) || ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Delete)))
+		if (!ImGui::GetIO().WantTextInput && (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape)) || ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Delete))))
 		{
 			ImGui::InsertNotification({ ImGuiToastType_Info, 3000, "Viewport deleted" });
 			setRunning(false);
 		}
-		else if (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_H)))
+		else if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_H)))
 		{
 			ImGui::InsertNotification({ ImGuiToastType_Info, 3000, "Viewport hidden" });
 			setOpened(false);
@@ -133,9 +135,9 @@ namespace Referencer {
 		ImGui::SetNextWindowPos(ImVec2(ImGui::GetMousePos().x+10, ImGui::GetMousePos().y + 10), ImGuiCond_FirstUseEver);
 		if (ImGui::Begin((this->getName() + " settings###settings" + std::to_string(getID().get())).c_str(), &m_showSettings, windowFlags))
 		{
-			if (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape)) || ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Delete)))
+			if (!ImGui::GetIO().WantTextInput && (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape)) || ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Delete))))
 				setRunning(false);
-			else if (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_H)))
+			else if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_H)))
 				setOpened(false);
 
 			ImGui::SeparatorText("color");
@@ -243,9 +245,9 @@ namespace Referencer {
 
 		// render the loaded model
 		glm::mat4 model = glm::mat4(1.0f);
-		model = glm::translate(model, -m_center);
 		model = glm::translate(model, glm::vec3(m_translate[0], m_translate[1], m_translate[2])); // translate it down
 		model = glm::scale(model, glm::vec3(m_scale));	// it's a bit too big for our scene, so scale it down
+		model = glm::translate(model, -m_center); // applied first, so scaling happens around the model's center
 		m_shader.setMat4("model", model);
 		m_model.Draw(m_shader);
 
@@ -305,9 +307,9 @@ namespace Referencer {
 		ImGui::SetNextWindowPos(ImVec2(ImGui::GetMousePos().x + 10, ImGui::GetMousePos().y + 10), ImGuiCond_FirstUseEver);
 		if (ImGui::Begin((this->getName() + " shader editor###shaderEditor" + std::to_string(getID().get())).c_str(), &m_showShaderEditor, windowFlags))
 		{
-			if (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape)) || ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Delete)))
+			if (!ImGui::GetIO().WantTextInput && (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape)) || ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Delete))))
 				setRunning(false);
-			else if (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_H)))
+			else if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_H)))
 				setOpened(false);
 
 			if (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_F5)))

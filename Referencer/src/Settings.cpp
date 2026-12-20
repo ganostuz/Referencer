@@ -18,7 +18,7 @@ namespace Referencer {
 			{"ImGuiCol_Header", toml::array{settings.ImGuiCol_Header.r, settings.ImGuiCol_Header.g, settings.ImGuiCol_Header.b, settings.ImGuiCol_Header.a}},
 			{"ImGuiCol_HeaderHovered", toml::array{settings.ImGuiCol_HeaderHovered.r, settings.ImGuiCol_HeaderHovered.g, settings.ImGuiCol_HeaderHovered.b, settings.ImGuiCol_HeaderHovered.a}},
 			{"ImGuiCol_HeaderActive", toml::array{settings.ImGuiCol_HeaderActive.r, settings.ImGuiCol_HeaderActive.g, settings.ImGuiCol_HeaderActive.b, settings.ImGuiCol_HeaderActive.a}},
-			{"ImGuiCol_Button", toml::array{settings.ImGuiCol_Button.r, settings.ImGuiCol_Button.g, settings.ImGuiCol_Button.b, settings.ImGuiCol_ButtonHovered.a}},
+			{"ImGuiCol_Button", toml::array{settings.ImGuiCol_Button.r, settings.ImGuiCol_Button.g, settings.ImGuiCol_Button.b, settings.ImGuiCol_Button.a}},
 			{"ImGuiCol_ButtonHovered", toml::array{settings.ImGuiCol_ButtonHovered.r, settings.ImGuiCol_ButtonHovered.g, settings.ImGuiCol_ButtonHovered.b, settings.ImGuiCol_ButtonHovered.a}},
 			{"ImGuiCol_ButtonActive", toml::array{settings.ImGuiCol_ButtonActive.r, settings.ImGuiCol_ButtonActive.g, settings.ImGuiCol_ButtonActive.b, settings.ImGuiCol_ButtonActive.a}},
 			{"ImGuiCol_FrameBg", toml::array{settings.ImGuiCol_FrameBg.r, settings.ImGuiCol_FrameBg.g, settings.ImGuiCol_FrameBg.b, settings.ImGuiCol_FrameBg.a}},

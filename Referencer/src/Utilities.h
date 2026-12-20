@@ -38,6 +38,10 @@ namespace Referencer {
             ImVec2 mouseUVCoord,
             ImVec2 displayedTextureSize)
         {
+            // the zoom grid below reads 9x9 texels around the cursor
+            if (width < 9 || height < 9)
+                return;
+
             ImGui::BeginTooltip();
             ImGui::BeginGroup();
             ImDrawList* draw_list = ImGui::GetWindowDrawList();
@@ -52,8 +56,8 @@ namespace Referencer {
             draw_list->AddRectFilled(pickRc.Min, pickRc.Max, 0xFF000000);
             const float quadWidth = zoomRectangleWidth / float(zoomSize * 2 + 1);
             const ImVec2 quadSize(quadWidth, quadWidth);
-            const int basex = ImClamp(int(mouseUVCoord.x * width), zoomSize, width - zoomSize);
-            const int basey = ImClamp(int(mouseUVCoord.y * height), zoomSize, height - zoomSize);
+            const int basex = ImClamp(int(mouseUVCoord.x * width), zoomSize, width - zoomSize - 1);
+            const int basey = ImClamp(int(mouseUVCoord.y * height), zoomSize, height - zoomSize - 1);
             for (int y = -zoomSize; y <= zoomSize; y++)
             {
                 for (int x = -zoomSize; x <= zoomSize; x++)
@@ -172,8 +176,8 @@ namespace Referencer {
             (void)filter;
             return runLinuxDialog(
                 "zenity --file-selection --title='Open file' "
-                "--file-filter='Supported files | *.ref2d *.png *.webp *.jpeg *.jpg *.bmp *.psd *.obj *.stl *.gltf *.glb *.fbx'",
-                "kdialog --getopenfilename . '*.ref2d *.png *.webp *.jpeg *.jpg *.bmp *.psd *.obj *.stl *.gltf *.glb *.fbx|Supported files'");
+                "--file-filter='Images | *.png *.jpeg *.jpg *.bmp *.psd'",
+                "kdialog --getopenfilename . '*.png *.jpeg *.jpg *.bmp *.psd|Images'");
 #endif
         }
         // open native dialog window for choosing directory
