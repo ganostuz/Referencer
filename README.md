@@ -65,13 +65,13 @@ keeps all ImGui viewports inside it.
 
 ## Windows
 
-The Windows build uses GNU Make and the MinGW64 toolchain from
-[MSYS2](https://www.msys2.org/). In an MSYS2 MinGW64 shell, install:
+The Windows build uses GNU Make and the UCRT64 toolchain from
+[MSYS2](https://www.msys2.org/). In an MSYS2 UCRT64 shell, install:
 
 ```sh
-pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-make \
-  mingw-w64-x86_64-pkgconf mingw-w64-x86_64-glfw \
-  mingw-w64-x86_64-assimp mingw-w64-x86_64-curl
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make \
+  mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-glfw \
+  mingw-w64-ucrt-x86_64-assimp mingw-w64-ucrt-x86_64-curl
 ```
 
 Build and run:
